@@ -8,3 +8,6 @@ __pycache__/
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# local Claude Code dev-server config
+.claude/
