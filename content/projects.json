@@ -1,0 +1,279 @@
+{
+  "_comment": "Portfolio source of truth. Reorder this array to reorder the page, then run `python build.py`. Set year_estimated:true to render the year in amber as 'needs confirming'.",
+  "projects": [
+    {
+      "id": "drc-conflict-map",
+      "title": "Conflict Analysis Data Engineering and Web Map",
+      "subtitle": "Democratic Republic of the Congo",
+      "org": "Mercy Corps",
+      "year": "2023—25",
+      "year_estimated": true,
+      "tags": ["JavaScript", "Mapbox GL JS", "Python", "AWS Lambda", "ECS", "S3", "Docker"],
+      "body": [
+        "A web map visualising conflict events in the Democratic Republic of the Congo that Mercy Corps' Congo Analysis Team collects and annotates for the humanitarian community.",
+        "The source data lives in an Excel workbook on SharePoint and is updated continuously, so I built a fully automated, containerised pipeline that pulls it into S3 on a schedule, cleans it, and processes it for the map using Lambda functions, Elastic Container Service and Docker. The map has been featured on the team's site and is used to analyse events and their humanitarian impact."
+      ],
+      "collaborators": null,
+      "links": [],
+      "shots": [
+        { "src": "drc-conflict-map-01", "alt": "Web map of conflict events across the eastern Democratic Republic of the Congo, with graduated symbols over a dark basemap.", "caption": "Conflict event web map — DRC" },
+        { "src": "drc-conflict-map-02", "alt": "Detail view of the DRC conflict map showing event clusters and an attribute panel.", "caption": "Event detail and filtering" }
+      ]
+    },
+    {
+      "id": "livestock-sd-model",
+      "title": "Interactive Web Application for a Livestock System Dynamics Model",
+      "subtitle": "Somalia",
+      "org": "Mercy Corps",
+      "year": "2022",
+      "year_estimated": true,
+      "tags": ["JavaScript", "SDEverywhere", "System Dynamics", "AWS"],
+      "body": [
+        "A web application front-end for a system dynamics model of household resilience among agro-pastoral communities in Somalia, built with JavaScript and the SDEverywhere package.",
+        "The \"flight simulator\" let humanitarian users in Somalia model potential shock scenarios and see the knock-on effects on the livestock sector and on households, to inform where programme interventions would land best."
+      ],
+      "collaborators": null,
+      "links": [],
+      "shots": [
+        { "src": "livestock-sd-app", "alt": "Screenshot of the livestock system dynamics web application, showing scenario sliders beside time-series output charts.", "caption": "Scenario \"flight simulator\" interface" }
+      ]
+    },
+    {
+      "id": "mercycorps-reports",
+      "title": "Selected Report Contributions and Spatial Analysis",
+      "subtitle": null,
+      "org": "Mercy Corps",
+      "year": "2021—present",
+      "year_estimated": false,
+      "tags": ["QGIS", "ArcGIS Pro", "Cartography", "Crisis Analysis"],
+      "body": [
+        "As the only geospatial specialist at Mercy Corps headquarters I drive strategy and data conversations, but I also do a fair amount of hands-on spatial analysis and mapping — supporting programmes and other departments for reports, proposals, and use in implementation.",
+        "This work has appeared in a number of advocacy and crisis-analysis reports covering key contexts where Mercy Corps operates. A selection of those maps is below."
+      ],
+      "collaborators": null,
+      "links": [],
+      "shots": [
+        { "src": "mercycorps-report-01", "alt": "Published report map produced for a Mercy Corps crisis analysis publication.", "caption": "Report cartography — selection" },
+        { "src": "mercycorps-report-02", "alt": "Second published report map produced for Mercy Corps advocacy material.", "caption": "Report cartography — selection" }
+      ]
+    },
+    {
+      "id": "zanzibar-routing",
+      "title": "Solid Waste Routing for Infrastructure Planning",
+      "subtitle": "Unguja, Zanzibar",
+      "org": "World Bank / Open Map Development Tanzania",
+      "year": "2021",
+      "year_estimated": true,
+      "tags": ["PostgreSQL", "PostGIS", "pgRouting", "OpenStreetMap", "QGIS"],
+      "body": [
+        "I reprised the PostGIS solid waste routing work from Dar es Salaam for Zanzibar, on a contract with the World Bank supporting Open Map Development Tanzania (OMDTZ). The analysis and report fed World Bank efforts to invest in solid waste infrastructure and services on Unguja island.",
+        "I built the PostgreSQL database and routing network for the island from roads pulled and edited in OpenStreetMap, then ran routing queries using an algorithm that accounted for road surface type, road class, and ground-validated travel time estimates."
+      ],
+      "collaborators": null,
+      "links": [],
+      "shots": [
+        { "src": "zanzibar-routing-01", "alt": "Routing analysis map of Unguja island, Zanzibar, showing modelled travel times to waste transfer sites.", "caption": "Modelled travel time — Unguja" },
+        { "src": "zanzibar-routing-02", "alt": "Second routing output map for Zanzibar showing the road network classified by surface type.", "caption": "Road network by surface class" }
+      ]
+    },
+    {
+      "id": "dar-routing",
+      "title": "Solid Waste Routing with PostgreSQL and OpenStreetMap",
+      "subtitle": "Dar es Salaam, Tanzania",
+      "org": "Humanitarian OpenStreetMap Team",
+      "year": "2019",
+      "year_estimated": false,
+      "tags": ["PostgreSQL", "pgRouting", "PostGIS", "OpenStreetMap", "SQL"],
+      "body": [
+        "Work done with the Humanitarian OpenStreetMap Team (HOT) in Dar es Salaam over the summer of 2019. The goal was to estimate how long it takes to move solid waste from any point in the city to Pugu Hills — at the time the city's only formal dump.",
+        "OpenStreetMap supplied the road layer, and the routing model was built in PostgreSQL with pgRouting. I wrote up the method as a blog tutorial for the HOT site; the full Markdown and SQL snippets are in the repo below."
+      ],
+      "collaborators": null,
+      "links": [
+        { "label": "Blog write-up & SQL", "href": "https://github.com/eubtube/pgRouting_omdtz", "primary": false }
+      ],
+      "shots": []
+    },
+    {
+      "id": "swm-baselines",
+      "title": "Baseline Social and Environmental Trends for the Sustainable Wildlife Management Programme",
+      "subtitle": "Ituri, Democratic Republic of the Congo",
+      "org": "Clark GIS Consulting / Wildlife Conservation Society",
+      "year": "2020",
+      "year_estimated": false,
+      "tags": ["ArcGIS Pro", "TerrSet", "QGIS", "Land Change Modelling"],
+      "body": [
+        "From January to May 2020 I worked on a student consulting team for the Wildlife Conservation Society, who needed baseline trends established for the seven-year Sustainable Wildlife Management (SWM) Programme.",
+        "The team covered nine sites across ten countries; I managed all analysis and map production for the DRC Ituri site, working in ArcGIS Pro, TerrSet and QGIS."
+      ],
+      "collaborators": "Completed by the Clark GIS Consulting team",
+      "links": [
+        { "label": "Full presentation (PDF)", "href": "assets/docs/swm-baseline-presentation.pdf", "primary": true },
+        { "label": "About the SWM Programme", "href": "https://www.wcs.org/our-work/sustainable-wildlife-management-programme", "primary": false }
+      ],
+      "shots": [
+        { "src": "swm-presentation-cover", "alt": "Cover slide of the Sustainable Wildlife Management Programme baseline presentation.", "caption": "Baseline presentation — Ituri, DRC" }
+      ]
+    },
+    {
+      "id": "refugee-settlement-ml",
+      "title": "Detecting Informal Refugee Settlements with Medium Resolution Imagery and Machine Learning",
+      "subtitle": "Northern Uganda",
+      "org": "Clark University / Humanitarian OpenStreetMap Team",
+      "year": "2020",
+      "year_estimated": false,
+      "tags": ["Google Earth Engine", "Random Forest", "Sentinel-2", "JavaScript", "Remote Sensing"],
+      "body": [
+        "A final project for Clark's Advanced Remote Sensing course, done with colleagues for HOT's Mapping The Missing Millions project: a classification schema for medium-resolution Sentinel imagery using machine learning in Google Earth Engine.",
+        "Most classification work today uses high-resolution imagery of 1–5 m or better, which yields very accurate building footprints and roads — but it is expensive and not available everywhere. Using Random Forest on medium-resolution imagery, we were able to highlight new settlement in refugee camps in 2020 from training data drawn from 2016 settlements, an approach that extrapolates to places that are not well documented."
+      ],
+      "collaborators": "Priscilla Ahn, Jiena He, Zhenhua Meng",
+      "links": [
+        { "label": "Poster (PDF)", "href": "assets/docs/missing-millions-poster.pdf", "primary": true },
+        { "label": "Classification code", "href": "https://github.com/eubtube/missingmillionsgee/blob/main/Sentinel_Final_Classification.js", "primary": false },
+        { "label": "Mapping The Missing Millions", "href": "https://www.hotosm.org/projects/mapping-the-missing-millions", "primary": false }
+      ],
+      "shots": [
+        { "src": "missing-millions-poster", "alt": "Research poster on detecting informal refugee settlements in northern Uganda using Random Forest classification of Sentinel imagery.", "caption": "Project poster" }
+      ]
+    },
+    {
+      "id": "zambia-crowdsourcing",
+      "title": "How Well Do Crowdsourcers Map Individual Agricultural Fields?",
+      "subtitle": "Zambia",
+      "org": "Clark University / Agroimpacts",
+      "year": "2020",
+      "year_estimated": true,
+      "tags": ["R", "RMarkdown", "QA/QC", "Spatial Statistics"],
+      "body": [
+        "A practical project for Clark University's Geospatial Analysis with R course, in collaboration with Professor Lyndon Estes' Agroimpacts project. We wrote a script that automatically produces QA/QC statistics on the digitisation of agricultural plots by Amazon Mechanical Turk workers.",
+        "All coding was done in R, with the reporting output generated through RMarkdown."
+      ],
+      "collaborators": "Zhenhua Meng, Miles Weule-Chandler",
+      "links": [
+        { "label": "farmapz on GitHub", "href": "https://github.com/eubtube/farmapz", "primary": false }
+      ],
+      "shots": []
+    },
+    {
+      "id": "crop-vulnerability",
+      "title": "Quantifying Future Crop Vulnerability",
+      "subtitle": "East Africa",
+      "org": "Clark University",
+      "year": "2020",
+      "year_estimated": false,
+      "tags": ["TerrSet", "Multi-Criteria Evaluation", "Climate Modelling", "Raster Analysis"],
+      "body": [
+        "The final component of Clark's Advanced Raster course. My collaborator and I used TerrSet's climate change and land change modelling tools to build constraint and factor criteria for a multi-criteria evaluation, mapping where three key East African crops would be most and least suitable in future.",
+        "The results pointed clearly to sorghum as the most resilient crop long-term and wheat as the least, with maize losing high-yield productivity zones."
+      ],
+      "collaborators": "Wei Hong Loh",
+      "links": [
+        { "label": "Full report (PDF)", "href": "assets/docs/crop-vulnerability-east-africa.pdf", "primary": true }
+      ],
+      "shots": [
+        { "src": "crop-vulnerability-01", "alt": "Multi-criteria suitability map for staple crops across East Africa under modelled future climate.", "caption": "Suitability under modelled climate" },
+        { "src": "crop-vulnerability-02", "alt": "Comparative crop vulnerability map series for maize, wheat and sorghum in East Africa.", "caption": "Crop comparison series" }
+      ]
+    },
+    {
+      "id": "ramani-huria",
+      "title": "Visualising Ramani Huria's Crowdsourced Data",
+      "subtitle": "Dar es Salaam, Tanzania",
+      "org": "Clark University / Humanitarian OpenStreetMap Team",
+      "year": "2019",
+      "year_estimated": false,
+      "tags": ["AWS EC2", "PostgreSQL", "PostGIS", "GeoServer", "Leaflet"],
+      "body": [
+        "After working in Tanzania with HOT, the team said they wanted an efficient way to visualise the large volume of data collected through community mapping for their Ramani Huria project. I had a directed study in PostgreSQL and PostGIS coming up in autumn 2019, so my colleagues and I took this on as the deliverable.",
+        "We stood up an AWS EC2 instance, loaded the data into PostgreSQL, and served it to GeoServer for web map visualisation in Leaflet."
+      ],
+      "collaborators": "Bryce Stouffer, Sam Watson, Wei Hong Loh, Jordan Frey",
+      "links": [
+        { "label": "Ramani Huria", "href": "https://ramanihuria.org/en/", "primary": false }
+      ],
+      "shots": []
+    },
+    {
+      "id": "lake-basaka",
+      "title": "The Rising Waters of Lake Basaka (Nogoba)",
+      "subtitle": "Oromia, Ethiopia",
+      "org": "Independent",
+      "year": "Ongoing",
+      "year_estimated": false,
+      "tags": ["Remote Sensing", "Change Detection", "Cartography"],
+      "body": [
+        "I made these maps for a friend and indigenous rights activist at Brandeis University who is from the Karrayyu, a nomadic herding group in central Ethiopia.",
+        "Lake Basaka — Nogoba in the Oromo language — has grown steadily since a sugarcane plantation was established near its shores. Accounts from the ground report a harsh smell and the spoiling of several boreholes used by the Karrayyu and others, suggesting contaminated lake water may be seeping into the water table. These maps help make the problem visible."
+      ],
+      "collaborators": null,
+      "links": [],
+      "shots": [
+        { "src": "lake-basaka-01", "alt": "Map series showing the expanding surface extent of Lake Basaka in Oromia, Ethiopia over time.", "caption": "Lake extent change over time" },
+        { "src": "lake-basaka-02", "alt": "Second map of Lake Basaka showing the lake in relation to the nearby sugarcane plantation and boreholes.", "caption": "Lake, plantation and boreholes" }
+      ]
+    },
+    {
+      "id": "violence-spatial-trends",
+      "title": "Analysing Spatial Trends in Violence Against African Americans, 1890s and 2010s",
+      "subtitle": "American South",
+      "org": "Clark University",
+      "year": "2018",
+      "year_estimated": true,
+      "tags": ["ArcGIS Pro", "Spatial Statistics", "Cartography", "Data Preprocessing"],
+      "body": [
+        "A class project attempting to visualise and test for a relationship between lynchings of African Americans between 1890 and 1900 and police shootings between 2013 and 2018 in the American South.",
+        "The work involved extensive data preprocessing, spatial statistical analysis and cartography, all in ArcGIS Pro."
+      ],
+      "collaborators": "Iolanthe Brooks",
+      "links": [
+        { "label": "Full report (PDF)", "href": "assets/docs/violence-against-black-americans.pdf", "primary": true }
+      ],
+      "shots": [
+        { "src": "violence-trends-01", "alt": "Map of the American South comparing the spatial distribution of 1890s lynchings with 2010s police shootings.", "caption": "Comparative distribution, 1890s vs 2010s" },
+        { "src": "violence-trends-02", "alt": "Spatial statistics output map showing clustering of historical and modern violence against Black Americans.", "caption": "Cluster analysis output" }
+      ]
+    },
+    {
+      "id": "kutupalong-health",
+      "title": "Recommending New Primary Health Facilities in Kutupalong Refugee Camp",
+      "subtitle": "Cox's Bazar, Bangladesh",
+      "org": "Clark University",
+      "year": "2018",
+      "year_estimated": true,
+      "tags": ["ArcGIS Network Analyst", "Spatial Statistics", "Geoprocessing"],
+      "body": [
+        "An accessibility analysis of Kutupalong refugee camp using Network Analyst to recommend sites for new primary and secondary health facilities.",
+        "Skills used included ArcGIS Network Analyst, the spatial statistics toolset, and more advanced geoprocessing techniques."
+      ],
+      "collaborators": "Miles Weule-Chandler",
+      "links": [
+        { "label": "Full report (PDF)", "href": "assets/docs/kutupalong-health-facilities.pdf", "primary": true }
+      ],
+      "shots": [
+        { "src": "kutupalong-health-01", "alt": "Network accessibility map of Kutupalong refugee camp showing travel distance to existing health facilities.", "caption": "Accessibility to existing facilities" },
+        { "src": "kutupalong-health-02", "alt": "Map of recommended new primary and secondary health facility sites within Kutupalong camp.", "caption": "Recommended new facility sites" }
+      ]
+    },
+    {
+      "id": "maldives-sea-level",
+      "title": "Detecting Sea Level Rise in the Maldives",
+      "subtitle": null,
+      "org": "Clark University",
+      "year": "2018",
+      "year_estimated": false,
+      "tags": ["Remote Sensing", "NDWI", "Tasseled Cap", "Change Detection"],
+      "body": [
+        "A remote sensing project using indices including NDWI and Tasseled Cap, alongside other methods, to attempt to detect sea level rise in the world's flattest country."
+      ],
+      "collaborators": "Jordan McCutcheon",
+      "links": [
+        { "label": "Full report (PDF)", "href": "assets/docs/maldives-sea-level-rise.pdf", "primary": true }
+      ],
+      "shots": [
+        { "src": "maldives-slr-01", "alt": "Remote sensing analysis map of a Maldivian atoll showing shoreline change derived from water indices.", "caption": "Shoreline change from water indices" },
+        { "src": "maldives-slr-02", "alt": "Second Maldives map showing Tasseled Cap transformation output used to detect inundation.", "caption": "Tasseled Cap output" }
+      ]
+    }
+  ]
+}

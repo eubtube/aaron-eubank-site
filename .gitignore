@@ -1,0 +1,10 @@
+# Full-resolution originals pulled off the old Wix CDN (~108 MB).
+# Kept locally so build steps can be re-run; never committed.
+_source/
+
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en" data-media="minimal">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio — Aaron Eubank</title>
+<meta name="description" content="Selected geospatial and data engineering work — conflict data pipelines and web maps, solid waste routing in Tanzania and Zanzibar, machine learning on satellite imagery, and spatial analysis.">
+<link rel="canonical" href="https://eubtube.github.io/portfolio.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Portfolio — Aaron Eubank">
+<meta property="og:description" content="A sampling of my technical work.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="index.html"><span class="caret" aria-hidden="true">&gt;</span>aaron eubank</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">menu</button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">home</a></li>
+      <li><a href="index.html#about">about</a></li>
+      <li><a href="resume.html">resume</a></li>
+      <li><a href="portfolio.html" aria-current="page">portfolio</a></li>
+      <li><a href="contact.html">contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" style="padding-bottom: clamp(28px, 4vw, 40px)">
+    <div class="wrap">
+      <p class="hero-prompt">
+        <span class="sigil">~/</span><span class="cmd">aaron</span>
+        <span class="sigil">$</span><span class="cmd">ls -l ./work</span>
+        <span class="caret-blink" aria-hidden="true"></span>
+      </p>
+      <h1>Portfolio</h1>
+      <p class="lede">
+        A sampling of my technical work &mdash; <span id="project-count">14</span> projects
+        spanning data engineering, web mapping, remote sensing and spatial analysis, from
+        Mercy Corps and the Humanitarian OpenStreetMap Team back through Clark University.
+      </p>
+
+      <figure class="band" data-when="scattered" style="margin-top: clamp(36px, 5vw, 56px); margin-bottom: 0">
+        <img src="assets/img/portfolio-hero-nyagisozi-rwanda.jpg"
+             alt="Hills and school buildings at Nyagisozi High School in Nyanza, Rwanda, under a hazy sky."
+             width="2400" height="800" fetchpriority="high" decoding="async">
+        <figcaption>Nyagisozi High School, Nyanza, Rwanda</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: clamp(36px, 5vw, 56px); padding-bottom: 0; border: 0">
+    <div class="wrap">
+      <p class="eyebrow">Contents</p>
+      <nav class="pf-index" aria-label="Project index">
+      <!-- INDEX:START -->
+      <ol>
+        <li><a href="#drc-conflict-map"><span class="n">01</span><span>Conflict Analysis Data Engineering and Web Map</span></a></li>
+        <li><a href="#livestock-sd-model"><span class="n">02</span><span>Interactive Web Application for a Livestock System Dynamics Model</span></a></li>
+        <li><a href="#mercycorps-reports"><span class="n">03</span><span>Selected Report Contributions and Spatial Analysis</span></a></li>
+        <li><a href="#zanzibar-routing"><span class="n">04</span><span>Solid Waste Routing for Infrastructure Planning</span></a></li>
+        <li><a href="#dar-routing"><span class="n">05</span><span>Solid Waste Routing with PostgreSQL and OpenStreetMap</span></a></li>
+        <li><a href="#swm-baselines"><span class="n">06</span><span>Baseline Social and Environmental Trends for the Sustainable Wildlife Management Programme</span></a></li>
+        <li><a href="#refugee-settlement-ml"><span class="n">07</span><span>Detecting Informal Refugee Settlements with Medium Resolution Imagery and Machine Learning</span></a></li>
+        <li><a href="#zambia-crowdsourcing"><span class="n">08</span><span>How Well Do Crowdsourcers Map Individual Agricultural Fields?</span></a></li>
+        <li><a href="#crop-vulnerability"><span class="n">09</span><span>Quantifying Future Crop Vulnerability</span></a></li>
+        <li><a href="#ramani-huria"><span class="n">10</span><span>Visualising Ramani Huria&#x27;s Crowdsourced Data</span></a></li>
+        <li><a href="#lake-basaka"><span class="n">11</span><span>The Rising Waters of Lake Basaka (Nogoba)</span></a></li>
+        <li><a href="#violence-spatial-trends"><span class="n">12</span><span>Analysing Spatial Trends in Violence Against African Americans, 1890s and 2010s</span></a></li>
+        <li><a href="#kutupalong-health"><span class="n">13</span><span>Recommending New Primary Health Facilities in Kutupalong Refugee Camp</span></a></li>
+        <li><a href="#maldives-sea-level"><span class="n">14</span><span>Detecting Sea Level Rise in the Maldives</span></a></li>
+      </ol>
+    <!-- INDEX:END -->
+      </nav>
+    </div>
+  </section>
+
+  <div class="projects">
+    <!-- PROJECTS:START -->
+    <article class="project" id="drc-conflict-map">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">01</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Mercy Corps</span><span class="sep">/</span><span>Democratic Republic of the Congo</span><span class="sep">/</span><span class="est">2023—25</span><span class="sep">/</span><abbr class="est" title="Year inferred from context — confirm and set year_estimated to false in content/projects.json">approx</abbr></p>
+         <h3>Conflict Analysis Data Engineering and Web Map</h3>
+         <div class="project-body">
+          <p>A web map visualising conflict events in the Democratic Republic of the Congo that Mercy Corps&#x27; Congo Analysis Team collects and annotates for the humanitarian community.</p>
+          <p>The source data lives in an Excel workbook on SharePoint and is updated continuously, so I built a fully automated, containerised pipeline that pulls it into S3 on a schedule, cleans it, and processes it for the map using Lambda functions, Elastic Container Service and Docker. The map has been featured on the team&#x27;s site and is used to analyse events and their humanitarian impact.</p>
+         </div>
+         <ul class="tags"><li class="tag">JavaScript</li><li class="tag">Mapbox GL JS</li><li class="tag">Python</li><li class="tag">AWS Lambda</li><li class="tag">ECS</li><li class="tag">S3</li><li class="tag">Docker</li></ul>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/drc-conflict-map-01-thumb.jpg" data-full="assets/img/drc-conflict-map-01.jpg" alt="Web map of conflict events across the eastern Democratic Republic of the Congo, with graduated symbols over a dark basemap."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Conflict event web map — DRC</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/drc-conflict-map-02-thumb.jpg" data-full="assets/img/drc-conflict-map-02.jpg" alt="Detail view of the DRC conflict map showing event clusters and an attribute panel."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Event detail and filtering</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="livestock-sd-model">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">02</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Mercy Corps</span><span class="sep">/</span><span>Somalia</span><span class="sep">/</span><span class="est">2022</span><span class="sep">/</span><abbr class="est" title="Year inferred from context — confirm and set year_estimated to false in content/projects.json">approx</abbr></p>
+         <h3>Interactive Web Application for a Livestock System Dynamics Model</h3>
+         <div class="project-body">
+          <p>A web application front-end for a system dynamics model of household resilience among agro-pastoral communities in Somalia, built with JavaScript and the SDEverywhere package.</p>
+          <p>The &quot;flight simulator&quot; let humanitarian users in Somalia model potential shock scenarios and see the knock-on effects on the livestock sector and on households, to inform where programme interventions would land best.</p>
+         </div>
+         <ul class="tags"><li class="tag">JavaScript</li><li class="tag">SDEverywhere</li><li class="tag">System Dynamics</li><li class="tag">AWS</li></ul>
+        </div>
+      <div class="shots">
+        <figure class="shot">
+          <img src="assets/img/livestock-sd-app-thumb.jpg" data-full="assets/img/livestock-sd-app.jpg" alt="Screenshot of the livestock system dynamics web application, showing scenario sliders beside time-series output charts."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Scenario &quot;flight simulator&quot; interface</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="mercycorps-reports">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">03</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Mercy Corps</span><span class="sep">/</span><span>2021—present</span></p>
+         <h3>Selected Report Contributions and Spatial Analysis</h3>
+         <div class="project-body">
+          <p>As the only geospatial specialist at Mercy Corps headquarters I drive strategy and data conversations, but I also do a fair amount of hands-on spatial analysis and mapping — supporting programmes and other departments for reports, proposals, and use in implementation.</p>
+          <p>This work has appeared in a number of advocacy and crisis-analysis reports covering key contexts where Mercy Corps operates. A selection of those maps is below.</p>
+         </div>
+         <ul class="tags"><li class="tag">QGIS</li><li class="tag">ArcGIS Pro</li><li class="tag">Cartography</li><li class="tag">Crisis Analysis</li></ul>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/mercycorps-report-01-thumb.jpg" data-full="assets/img/mercycorps-report-01.jpg" alt="Published report map produced for a Mercy Corps crisis analysis publication."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Report cartography — selection</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/mercycorps-report-02-thumb.jpg" data-full="assets/img/mercycorps-report-02.jpg" alt="Second published report map produced for Mercy Corps advocacy material."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Report cartography — selection</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="zanzibar-routing">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">04</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">World Bank / Open Map Development Tanzania</span><span class="sep">/</span><span>Unguja, Zanzibar</span><span class="sep">/</span><span class="est">2021</span><span class="sep">/</span><abbr class="est" title="Year inferred from context — confirm and set year_estimated to false in content/projects.json">approx</abbr></p>
+         <h3>Solid Waste Routing for Infrastructure Planning</h3>
+         <div class="project-body">
+          <p>I reprised the PostGIS solid waste routing work from Dar es Salaam for Zanzibar, on a contract with the World Bank supporting Open Map Development Tanzania (OMDTZ). The analysis and report fed World Bank efforts to invest in solid waste infrastructure and services on Unguja island.</p>
+          <p>I built the PostgreSQL database and routing network for the island from roads pulled and edited in OpenStreetMap, then ran routing queries using an algorithm that accounted for road surface type, road class, and ground-validated travel time estimates.</p>
+         </div>
+         <ul class="tags"><li class="tag">PostgreSQL</li><li class="tag">PostGIS</li><li class="tag">pgRouting</li><li class="tag">OpenStreetMap</li><li class="tag">QGIS</li></ul>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/zanzibar-routing-01-thumb.jpg" data-full="assets/img/zanzibar-routing-01.jpg" alt="Routing analysis map of Unguja island, Zanzibar, showing modelled travel times to waste transfer sites."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Modelled travel time — Unguja</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/zanzibar-routing-02-thumb.jpg" data-full="assets/img/zanzibar-routing-02.jpg" alt="Second routing output map for Zanzibar showing the road network classified by surface type."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Road network by surface class</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="dar-routing">
+      <div class="wrap">
+       <div class="project-grid project-grid--nomedia">
+        <div class="project-n" aria-hidden="true">05</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Humanitarian OpenStreetMap Team</span><span class="sep">/</span><span>Dar es Salaam, Tanzania</span><span class="sep">/</span><span>2019</span></p>
+         <h3>Solid Waste Routing with PostgreSQL and OpenStreetMap</h3>
+         <div class="project-body">
+          <p>Work done with the Humanitarian OpenStreetMap Team (HOT) in Dar es Salaam over the summer of 2019. The goal was to estimate how long it takes to move solid waste from any point in the city to Pugu Hills — at the time the city&#x27;s only formal dump.</p>
+          <p>OpenStreetMap supplied the road layer, and the routing model was built in PostgreSQL with pgRouting. I wrote up the method as a blog tutorial for the HOT site; the full Markdown and SQL snippets are in the repo below.</p>
+         </div>
+         <ul class="tags"><li class="tag">PostgreSQL</li><li class="tag">pgRouting</li><li class="tag">PostGIS</li><li class="tag">OpenStreetMap</li><li class="tag">SQL</li></ul>
+        <div class="project-links">
+        <a class="btn" href="https://github.com/eubtube/pgRouting_omdtz" target="_blank" rel="noopener">Blog write-up &amp; SQL <span class="arr" aria-hidden="true">&#8599;</span></a>
+        </div>
+        </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="swm-baselines">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">06</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark GIS Consulting / Wildlife Conservation Society</span><span class="sep">/</span><span>Ituri, Democratic Republic of the Congo</span><span class="sep">/</span><span>2020</span></p>
+         <h3>Baseline Social and Environmental Trends for the Sustainable Wildlife Management Programme</h3>
+         <div class="project-body">
+          <p>From January to May 2020 I worked on a student consulting team for the Wildlife Conservation Society, who needed baseline trends established for the seven-year Sustainable Wildlife Management (SWM) Programme.</p>
+          <p>The team covered nine sites across ten countries; I managed all analysis and map production for the DRC Ituri site, working in ArcGIS Pro, TerrSet and QGIS.</p>
+         </div>
+         <ul class="tags"><li class="tag">ArcGIS Pro</li><li class="tag">TerrSet</li><li class="tag">QGIS</li><li class="tag">Land Change Modelling</li></ul>
+        <div class="project-links">
+        <a class="btn btn--primary" href="assets/docs/swm-baseline-presentation.pdf">Full presentation (PDF) <span class="arr" aria-hidden="true">&#8595;</span></a>
+        <a class="btn" href="https://www.wcs.org/our-work/sustainable-wildlife-management-programme" target="_blank" rel="noopener">About the SWM Programme <span class="arr" aria-hidden="true">&#8599;</span></a>
+        </div>
+        <p class="project-collab">With Completed by the Clark GIS Consulting team</p>
+        </div>
+      <div class="shots">
+        <figure class="shot">
+          <img src="assets/img/swm-presentation-cover-thumb.jpg" data-full="assets/img/swm-presentation-cover.jpg" alt="Cover slide of the Sustainable Wildlife Management Programme baseline presentation."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Baseline presentation — Ituri, DRC</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="refugee-settlement-ml">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">07</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark University / Humanitarian OpenStreetMap Team</span><span class="sep">/</span><span>Northern Uganda</span><span class="sep">/</span><span>2020</span></p>
+         <h3>Detecting Informal Refugee Settlements with Medium Resolution Imagery and Machine Learning</h3>
+         <div class="project-body">
+          <p>A final project for Clark&#x27;s Advanced Remote Sensing course, done with colleagues for HOT&#x27;s Mapping The Missing Millions project: a classification schema for medium-resolution Sentinel imagery using machine learning in Google Earth Engine.</p>
+          <p>Most classification work today uses high-resolution imagery of 1–5 m or better, which yields very accurate building footprints and roads — but it is expensive and not available everywhere. Using Random Forest on medium-resolution imagery, we were able to highlight new settlement in refugee camps in 2020 from training data drawn from 2016 settlements, an approach that extrapolates to places that are not well documented.</p>
+         </div>
+         <ul class="tags"><li class="tag">Google Earth Engine</li><li class="tag">Random Forest</li><li class="tag">Sentinel-2</li><li class="tag">JavaScript</li><li class="tag">Remote Sensing</li></ul>
+        <div class="project-links">
+        <a class="btn btn--primary" href="assets/docs/missing-millions-poster.pdf">Poster (PDF) <span class="arr" aria-hidden="true">&#8595;</span></a>
+        <a class="btn" href="https://github.com/eubtube/missingmillionsgee/blob/main/Sentinel_Final_Classification.js" target="_blank" rel="noopener">Classification code <span class="arr" aria-hidden="true">&#8599;</span></a>
+        <a class="btn" href="https://www.hotosm.org/projects/mapping-the-missing-millions" target="_blank" rel="noopener">Mapping The Missing Millions <span class="arr" aria-hidden="true">&#8599;</span></a>
+        </div>
+        <p class="project-collab">With Priscilla Ahn, Jiena He, Zhenhua Meng</p>
+        </div>
+      <div class="shots">
+        <figure class="shot">
+          <img src="assets/img/missing-millions-poster-thumb.jpg" data-full="assets/img/missing-millions-poster.jpg" alt="Research poster on detecting informal refugee settlements in northern Uganda using Random Forest classification of Sentinel imagery."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Project poster</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="zambia-crowdsourcing">
+      <div class="wrap">
+       <div class="project-grid project-grid--nomedia">
+        <div class="project-n" aria-hidden="true">08</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark University / Agroimpacts</span><span class="sep">/</span><span>Zambia</span><span class="sep">/</span><span class="est">2020</span><span class="sep">/</span><abbr class="est" title="Year inferred from context — confirm and set year_estimated to false in content/projects.json">approx</abbr></p>
+         <h3>How Well Do Crowdsourcers Map Individual Agricultural Fields?</h3>
+         <div class="project-body">
+          <p>A practical project for Clark University&#x27;s Geospatial Analysis with R course, in collaboration with Professor Lyndon Estes&#x27; Agroimpacts project. We wrote a script that automatically produces QA/QC statistics on the digitisation of agricultural plots by Amazon Mechanical Turk workers.</p>
+          <p>All coding was done in R, with the reporting output generated through RMarkdown.</p>
+         </div>
+         <ul class="tags"><li class="tag">R</li><li class="tag">RMarkdown</li><li class="tag">QA/QC</li><li class="tag">Spatial Statistics</li></ul>
+        <div class="project-links">
+        <a class="btn" href="https://github.com/eubtube/farmapz" target="_blank" rel="noopener">farmapz on GitHub <span class="arr" aria-hidden="true">&#8599;</span></a>
+        </div>
+        <p class="project-collab">With Zhenhua Meng, Miles Weule-Chandler</p>
+        </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="crop-vulnerability">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">09</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark University</span><span class="sep">/</span><span>East Africa</span><span class="sep">/</span><span>2020</span></p>
+         <h3>Quantifying Future Crop Vulnerability</h3>
+         <div class="project-body">
+          <p>The final component of Clark&#x27;s Advanced Raster course. My collaborator and I used TerrSet&#x27;s climate change and land change modelling tools to build constraint and factor criteria for a multi-criteria evaluation, mapping where three key East African crops would be most and least suitable in future.</p>
+          <p>The results pointed clearly to sorghum as the most resilient crop long-term and wheat as the least, with maize losing high-yield productivity zones.</p>
+         </div>
+         <ul class="tags"><li class="tag">TerrSet</li><li class="tag">Multi-Criteria Evaluation</li><li class="tag">Climate Modelling</li><li class="tag">Raster Analysis</li></ul>
+        <div class="project-links">
+        <a class="btn btn--primary" href="assets/docs/crop-vulnerability-east-africa.pdf">Full report (PDF) <span class="arr" aria-hidden="true">&#8595;</span></a>
+        </div>
+        <p class="project-collab">With Wei Hong Loh</p>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/crop-vulnerability-01-thumb.jpg" data-full="assets/img/crop-vulnerability-01.jpg" alt="Multi-criteria suitability map for staple crops across East Africa under modelled future climate."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Suitability under modelled climate</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/crop-vulnerability-02-thumb.jpg" data-full="assets/img/crop-vulnerability-02.jpg" alt="Comparative crop vulnerability map series for maize, wheat and sorghum in East Africa."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Crop comparison series</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="ramani-huria">
+      <div class="wrap">
+       <div class="project-grid project-grid--nomedia">
+        <div class="project-n" aria-hidden="true">10</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark University / Humanitarian OpenStreetMap Team</span><span class="sep">/</span><span>Dar es Salaam, Tanzania</span><span class="sep">/</span><span>2019</span></p>
+         <h3>Visualising Ramani Huria&#x27;s Crowdsourced Data</h3>
+         <div class="project-body">
+          <p>After working in Tanzania with HOT, the team said they wanted an efficient way to visualise the large volume of data collected through community mapping for their Ramani Huria project. I had a directed study in PostgreSQL and PostGIS coming up in autumn 2019, so my colleagues and I took this on as the deliverable.</p>
+          <p>We stood up an AWS EC2 instance, loaded the data into PostgreSQL, and served it to GeoServer for web map visualisation in Leaflet.</p>
+         </div>
+         <ul class="tags"><li class="tag">AWS EC2</li><li class="tag">PostgreSQL</li><li class="tag">PostGIS</li><li class="tag">GeoServer</li><li class="tag">Leaflet</li></ul>
+        <div class="project-links">
+        <a class="btn" href="https://ramanihuria.org/en/" target="_blank" rel="noopener">Ramani Huria <span class="arr" aria-hidden="true">&#8599;</span></a>
+        </div>
+        <p class="project-collab">With Bryce Stouffer, Sam Watson, Wei Hong Loh, Jordan Frey</p>
+        </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="lake-basaka">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">11</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Independent</span><span class="sep">/</span><span>Oromia, Ethiopia</span><span class="sep">/</span><span>Ongoing</span></p>
+         <h3>The Rising Waters of Lake Basaka (Nogoba)</h3>
+         <div class="project-body">
+          <p>I made these maps for a friend and indigenous rights activist at Brandeis University who is from the Karrayyu, a nomadic herding group in central Ethiopia.</p>
+          <p>Lake Basaka — Nogoba in the Oromo language — has grown steadily since a sugarcane plantation was established near its shores. Accounts from the ground report a harsh smell and the spoiling of several boreholes used by the Karrayyu and others, suggesting contaminated lake water may be seeping into the water table. These maps help make the problem visible.</p>
+         </div>
+         <ul class="tags"><li class="tag">Remote Sensing</li><li class="tag">Change Detection</li><li class="tag">Cartography</li></ul>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/lake-basaka-01-thumb.jpg" data-full="assets/img/lake-basaka-01.jpg" alt="Map series showing the expanding surface extent of Lake Basaka in Oromia, Ethiopia over time."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Lake extent change over time</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/lake-basaka-02-thumb.jpg" data-full="assets/img/lake-basaka-02.jpg" alt="Second map of Lake Basaka showing the lake in relation to the nearby sugarcane plantation and boreholes."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Lake, plantation and boreholes</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="violence-spatial-trends">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">12</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark University</span><span class="sep">/</span><span>American South</span><span class="sep">/</span><span class="est">2018</span><span class="sep">/</span><abbr class="est" title="Year inferred from context — confirm and set year_estimated to false in content/projects.json">approx</abbr></p>
+         <h3>Analysing Spatial Trends in Violence Against African Americans, 1890s and 2010s</h3>
+         <div class="project-body">
+          <p>A class project attempting to visualise and test for a relationship between lynchings of African Americans between 1890 and 1900 and police shootings between 2013 and 2018 in the American South.</p>
+          <p>The work involved extensive data preprocessing, spatial statistical analysis and cartography, all in ArcGIS Pro.</p>
+         </div>
+         <ul class="tags"><li class="tag">ArcGIS Pro</li><li class="tag">Spatial Statistics</li><li class="tag">Cartography</li><li class="tag">Data Preprocessing</li></ul>
+        <div class="project-links">
+        <a class="btn btn--primary" href="assets/docs/violence-against-black-americans.pdf">Full report (PDF) <span class="arr" aria-hidden="true">&#8595;</span></a>
+        </div>
+        <p class="project-collab">With Iolanthe Brooks</p>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/violence-trends-01-thumb.jpg" data-full="assets/img/violence-trends-01.jpg" alt="Map of the American South comparing the spatial distribution of 1890s lynchings with 2010s police shootings."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Comparative distribution, 1890s vs 2010s</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/violence-trends-02-thumb.jpg" data-full="assets/img/violence-trends-02.jpg" alt="Spatial statistics output map showing clustering of historical and modern violence against Black Americans."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Cluster analysis output</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="kutupalong-health">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">13</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark University</span><span class="sep">/</span><span>Cox&#x27;s Bazar, Bangladesh</span><span class="sep">/</span><span class="est">2018</span><span class="sep">/</span><abbr class="est" title="Year inferred from context — confirm and set year_estimated to false in content/projects.json">approx</abbr></p>
+         <h3>Recommending New Primary Health Facilities in Kutupalong Refugee Camp</h3>
+         <div class="project-body">
+          <p>An accessibility analysis of Kutupalong refugee camp using Network Analyst to recommend sites for new primary and secondary health facilities.</p>
+          <p>Skills used included ArcGIS Network Analyst, the spatial statistics toolset, and more advanced geoprocessing techniques.</p>
+         </div>
+         <ul class="tags"><li class="tag">ArcGIS Network Analyst</li><li class="tag">Spatial Statistics</li><li class="tag">Geoprocessing</li></ul>
+        <div class="project-links">
+        <a class="btn btn--primary" href="assets/docs/kutupalong-health-facilities.pdf">Full report (PDF) <span class="arr" aria-hidden="true">&#8595;</span></a>
+        </div>
+        <p class="project-collab">With Miles Weule-Chandler</p>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/kutupalong-health-01-thumb.jpg" data-full="assets/img/kutupalong-health-01.jpg" alt="Network accessibility map of Kutupalong refugee camp showing travel distance to existing health facilities."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Accessibility to existing facilities</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/kutupalong-health-02-thumb.jpg" data-full="assets/img/kutupalong-health-02.jpg" alt="Map of recommended new primary and secondary health facility sites within Kutupalong camp."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Recommended new facility sites</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <article class="project" id="maldives-sea-level">
+      <div class="wrap">
+       <div class="project-grid">
+        <div class="project-n" aria-hidden="true">14</div>
+        <div class="project-main">
+        <p class="project-meta"><span class="org">Clark University</span><span class="sep">/</span><span>2018</span></p>
+         <h3>Detecting Sea Level Rise in the Maldives</h3>
+         <div class="project-body">
+          <p>A remote sensing project using indices including NDWI and Tasseled Cap, alongside other methods, to attempt to detect sea level rise in the world&#x27;s flattest country.</p>
+         </div>
+         <ul class="tags"><li class="tag">Remote Sensing</li><li class="tag">NDWI</li><li class="tag">Tasseled Cap</li><li class="tag">Change Detection</li></ul>
+        <div class="project-links">
+        <a class="btn btn--primary" href="assets/docs/maldives-sea-level-rise.pdf">Full report (PDF) <span class="arr" aria-hidden="true">&#8595;</span></a>
+        </div>
+        <p class="project-collab">With Jordan McCutcheon</p>
+        </div>
+      <div class="shots shots--2">
+        <figure class="shot">
+          <img src="assets/img/maldives-slr-01-thumb.jpg" data-full="assets/img/maldives-slr-01.jpg" alt="Remote sensing analysis map of a Maldivian atoll showing shoreline change derived from water indices."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Shoreline change from water indices</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="assets/img/maldives-slr-02-thumb.jpg" data-full="assets/img/maldives-slr-02.jpg" alt="Second Maldives map showing Tasseled Cap transformation output used to detect inundation."
+               loading="lazy" decoding="async" width="900" height="675">
+          <figcaption>Tasseled Cap output</figcaption>
+        </figure>
+      </div>
+       </div>
+      </div>
+    </article>
+    <!-- PROJECTS:END -->
+  </div>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Next</p>
+        <h2>Want to talk about any of this?</h2>
+      </div>
+      <p class="lede">
+        Happy to go deeper on the methods, the data engineering, or what did and didn't
+        work.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn--primary" href="contact.html">Get in touch <span class="arr" aria-hidden="true">&#8594;</span></a>
+        <a class="btn" href="https://github.com/eubtube" target="_blank" rel="noopener">Code on GitHub <span class="arr" aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <span>&copy; <span id="yr">2026</span> Aaron Eubank</span>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a href="https://github.com/eubtube" target="_blank" rel="noopener">github</a>
+      <a href="https://www.linkedin.com/in/aaron-eubank-53065b111/" target="_blank" rel="noopener">linkedin</a>
+      <a href="mailto:eubank.aaron@gmail.com">email</a>
+      <a href="https://www.instagram.com/eubtube/" target="_blank" rel="noopener">instagram</a>
+      <a href="https://twitter.com/eubtube" target="_blank" rel="noopener">x</a>
+    </nav>
+  </div>
+</footer>
+
+<div class="media-switch" role="group" aria-label="Photography treatment (preview only)">
+  <span class="label">photos</span>
+  <button type="button" data-mode="minimal" aria-pressed="true">minimal</button>
+  <button type="button" data-mode="scattered" aria-pressed="false">scattered</button>
+</div>
+
+<dialog class="lb" id="lightbox" aria-label="Enlarged project image">
+  <button class="lb-close" type="button">close &#10005;</button>
+  <div>
+    <img alt="">
+    <p class="lb-cap"></p>
+  </div>
+</dialog>
+
+<script src="assets/js/site.js"></script>
+</body>
+</html>
