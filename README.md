@@ -60,7 +60,7 @@ each mapped to a `data-*` attribute on `<html>` and remembered in `localStorage`
 | Control | Attribute | Values |
 | --- | --- | --- |
 | Type | `data-type` | `a` Instrument Serif + Inter · `b` Fraunces + Inter · `c` Newsreader + IBM Plex Sans · `d` Space Grotesk + Source Serif 4 |
-| Bg | `data-bg` | `off` · `subtle` · `vivid` |
+| Bg | `data-bg` | `off` · `soft` · `vivid` |
 | Photos | `data-media` | `minimal` · `scattered` |
 
 Type pairings are defined as token blocks near the top of `site.css`
@@ -78,13 +78,34 @@ work product rather than decoration.
    currently loads all eight, which is fine for previewing and wasteful in
    production.
 
-## Aurora background
+## The aurora ground
 
-A fixed five-blob pastel mesh (`.aurora`) drifting on 34–47s loops, with a
-`.aurora-veil` gradient over it to protect body-copy contrast. It sits at
-`z-index: -2` / `-1` behind content; `.projects` and `.project` are deliberately
-transparent so it reads through the tallest part of the site. Animation is
-disabled under `prefers-reduced-motion`.
+The site is light. A fixed five-blob pastel mesh (`.aurora`) drifting on 34–47s
+loops **is** the page background, with a white `.aurora-veil` over it to keep body
+copy readable. It sits at `z-index: -2` / `-1`; `body`, `.section`, `.projects`
+and `.project` are all transparent so the mesh runs the full height of the page.
+
+Content that needs to stay legible sits on frosted glass — `var(--panel)` plus
+`backdrop-filter: blur(20px) saturate(170%)`. That's the stat strip, skills grid,
+education and contact cards, the project index, the facts list and the footer.
+
+Animation is disabled under `prefers-reduced-motion`; the colours stay, they just
+hold still.
+
+### Contrast
+
+Text colours are chosen to survive the most saturated part of the mesh (the
+yellow, around `#ffe49a`), not just the pale areas:
+
+| Token | Hex | Worst-case ratio |
+| --- | --- | --- |
+| `--ink` | `#16141f` | ~15:1 |
+| `--ink-2` | `#443f55` | ~7.3:1 |
+| `--ink-3` | `#5f5a73` | ~4.9:1 |
+| `--accent` | `#4c3fd6` | ~6.2:1 |
+
+If you push `--aurora-sat` higher or drop `--veil`, re-check `--ink-3` — it's the
+one with the least headroom.
 
 ## Local preview
 

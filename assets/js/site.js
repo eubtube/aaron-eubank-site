@@ -43,7 +43,7 @@
   var SETTINGS = {
     media: { key: "ae-media", values: ["minimal", "scattered"], fallback: "minimal" },
     type:  { key: "ae-type",  values: ["a", "b", "c", "d"],     fallback: "a" },
-    bg:    { key: "ae-bg",    values: ["off", "subtle", "vivid"], fallback: "subtle" }
+    bg:    { key: "ae-bg",    values: ["off", "soft", "vivid"], fallback: "vivid" }
   };
 
   function read(name) {
