@@ -52,15 +52,39 @@ lightbox and a `<name>-thumb.jpg` at 900 px for the grid. Photography is capped 
 If you add a new source image, regenerate derivatives with Pillow — resize to those
 long-edge limits at JPEG quality ~80 and save progressive.
 
-## Photography treatment switch
+## Preview switches
 
-The floating `photos: minimal | scattered` control bottom-right is **preview only**.
-It toggles `data-media` on `<html>`; CSS hides anything marked
-`data-when="scattered"` in minimal mode. Project maps always show — they're work
-product, not decoration.
+The floating panel bottom-right is **preview only** — three open design decisions,
+each mapped to a `data-*` attribute on `<html>` and remembered in `localStorage`:
 
-Once a treatment is chosen, delete the `.media-switch` block from all four pages
-and the switch code from `site.js`, then hard-code `data-media` on `<html>`.
+| Control | Attribute | Values |
+| --- | --- | --- |
+| Type | `data-type` | `a` Instrument Serif + Inter · `b` Fraunces + Inter · `c` Newsreader + IBM Plex Sans · `d` Space Grotesk + Source Serif 4 |
+| Bg | `data-bg` | `off` · `subtle` · `vivid` |
+| Photos | `data-media` | `minimal` · `scattered` |
+
+Type pairings are defined as token blocks near the top of `site.css`
+(`html[data-type="…"]` sets `--head`, `--body`, weight, tracking and body size).
+Aurora intensity is `--aurora-op` / `--aurora-blur`. Photography is hidden in
+minimal mode via `data-when="scattered"`; project maps always show, since they're
+work product rather than decoration.
+
+**To finalise**, once the three choices are made:
+
+1. Hard-code the winning values on `<html>` in all five pages.
+2. Delete the `.labs` block from each page and the "preview switches" section of
+   `site.js`.
+3. Trim the Google Fonts request down to the two families actually used — it
+   currently loads all eight, which is fine for previewing and wasteful in
+   production.
+
+## Aurora background
+
+A fixed five-blob pastel mesh (`.aurora`) drifting on 34–47s loops, with a
+`.aurora-veil` gradient over it to protect body-copy contrast. It sits at
+`z-index: -2` / `-1` behind content; `.projects` and `.project` are deliberately
+transparent so it reads through the tallest part of the site. Animation is
+disabled under `prefers-reduced-motion`.
 
 ## Local preview
 

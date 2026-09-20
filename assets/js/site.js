@@ -3,6 +3,8 @@
 (function () {
   "use strict";
 
+  var root = document.documentElement;
+
   /* --- mobile nav ------------------------------------------------------- */
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");
@@ -33,30 +35,50 @@
     });
   }
 
-  /* --- photography treatment switch ------------------------------------ *
-   * Preview-only. Remembers the choice so it survives page navigation
-   * while Aaron is comparing the two treatments.                          */
-  var STORE = "ae-media";
-  var root = document.documentElement;
+  /* --- preview switches ------------------------------------------------- *
+   * Three design decisions still open: photography treatment, type pairing
+   * and aurora intensity. Each maps to a data-* attribute on <html> and is
+   * remembered so it survives page navigation while Aaron compares them.
+   * All of this comes out once the choices are made.                       */
+  var SETTINGS = {
+    media: { key: "ae-media", values: ["minimal", "scattered"], fallback: "minimal" },
+    type:  { key: "ae-type",  values: ["a", "b", "c", "d"],     fallback: "a" },
+    bg:    { key: "ae-bg",    values: ["off", "subtle", "vivid"], fallback: "subtle" }
+  };
 
-  function applyMedia(mode) {
-    root.setAttribute("data-media", mode);
-    var btns = document.querySelectorAll(".media-switch button");
-    for (var i = 0; i < btns.length; i++) {
-      btns[i].setAttribute("aria-pressed", String(btns[i].dataset.mode === mode));
-    }
-    try { localStorage.setItem(STORE, mode); } catch (e) { /* private mode */ }
+  function read(name) {
+    var s = SETTINGS[name];
+    var v = null;
+    try { v = localStorage.getItem(s.key); } catch (e) { /* private mode */ }
+    return s.values.indexOf(v) > -1 ? v : s.fallback;
   }
 
-  var saved = null;
-  try { saved = localStorage.getItem(STORE); } catch (e) { /* ignore */ }
-  applyMedia(saved === "minimal" || saved === "scattered" ? saved : "minimal");
+  function apply(name, value) {
+    var s = SETTINGS[name];
+    if (s.values.indexOf(value) === -1) value = s.fallback;
+    root.setAttribute("data-" + name, value);
+    var btns = document.querySelectorAll('.labs button[data-set="' + name + '"]');
+    for (var i = 0; i < btns.length; i++) {
+      btns[i].setAttribute("aria-pressed", String(btns[i].dataset.value === value));
+    }
+    try { localStorage.setItem(s.key, value); } catch (e) { /* ignore */ }
+  }
 
-  var sw = document.querySelector(".media-switch");
-  if (sw) {
-    sw.addEventListener("click", function (e) {
+  Object.keys(SETTINGS).forEach(function (name) { apply(name, read(name)); });
+
+  var labs = document.querySelector(".labs");
+  if (labs) {
+    labs.addEventListener("click", function (e) {
       var b = e.target.closest("button");
-      if (b && b.dataset.mode) applyMedia(b.dataset.mode);
+      if (!b) return;
+      if (b.classList.contains("labs-collapse")) {
+        var collapsed = labs.dataset.collapsed === "true";
+        labs.dataset.collapsed = String(!collapsed);
+        b.textContent = collapsed ? "−" : "+";
+        b.setAttribute("aria-label", collapsed ? "Collapse preview controls" : "Expand preview controls");
+        return;
+      }
+      if (b.dataset.set) apply(b.dataset.set, b.dataset.value);
     });
   }
 
