@@ -1,4 +1,4 @@
-# eubankaaron.github.io
+# eubtube.github.io
 
 Personal site — geospatial and data engineering portfolio. Plain static HTML/CSS/JS,
 no build toolchain, served by GitHub Pages.
