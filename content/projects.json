@@ -5,12 +5,12 @@
       "id": "drc-conflict-map",
       "title": "Conflict Analysis Data Engineering and Web Map",
       "subtitle": "Democratic Republic of the Congo",
-      "org": "Mercy Corps",
+      "org": "Prosper Global",
       "year": "2023—25",
       "year_estimated": true,
       "tags": ["JavaScript", "Mapbox GL JS", "Python", "AWS Lambda", "ECS", "S3", "Docker"],
       "body": [
-        "A web map visualising conflict events in the Democratic Republic of the Congo that Mercy Corps' Congo Analysis Team collects and annotates for the humanitarian community.",
+        "A web map visualising conflict events in the Democratic Republic of the Congo that Prosper Global's Congo Analysis Team collects and annotates for the humanitarian community.",
         "The source data lives in an Excel workbook on SharePoint and is updated continuously, so I built a fully automated, containerised pipeline that pulls it into S3 on a schedule, cleans it, and processes it for the map using Lambda functions, Elastic Container Service and Docker. The map has been featured on the team's site and is used to analyse events and their humanitarian impact."
       ],
       "collaborators": null,
@@ -24,7 +24,7 @@
       "id": "livestock-sd-model",
       "title": "Interactive Web Application for a Livestock System Dynamics Model",
       "subtitle": "Somalia",
-      "org": "Mercy Corps",
+      "org": "Prosper Global",
       "year": "2022",
       "year_estimated": true,
       "tags": ["JavaScript", "SDEverywhere", "System Dynamics", "AWS"],
@@ -42,13 +42,13 @@
       "id": "mercycorps-reports",
       "title": "Selected Report Contributions and Spatial Analysis",
       "subtitle": null,
-      "org": "Mercy Corps",
+      "org": "Prosper Global",
       "year": "2021—present",
       "year_estimated": false,
       "tags": ["QGIS", "ArcGIS Pro", "Cartography", "Crisis Analysis"],
       "body": [
-        "As the only geospatial specialist at Mercy Corps headquarters I drive strategy and data conversations, but I also do a fair amount of hands-on spatial analysis and mapping — supporting programmes and other departments for reports, proposals, and use in implementation.",
-        "This work has appeared in a number of advocacy and crisis-analysis reports covering key contexts where Mercy Corps operates. A selection of those maps is below."
+        "As the only geospatial specialist at Prosper Global headquarters I drive strategy and data conversations, but I also do a fair amount of hands-on spatial analysis and mapping — supporting programmes and other departments for reports, proposals, and use in implementation.",
+        "This work has appeared in a number of advocacy and crisis-analysis reports covering key contexts where Prosper Global operates. A selection of those maps is below."
       ],
       "collaborators": null,
       "links": [],
