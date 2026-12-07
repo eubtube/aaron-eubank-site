@@ -106,7 +106,7 @@
         "From January to May 2020 I worked on a student consulting team for the Wildlife Conservation Society, who needed baseline trends established for the seven-year Sustainable Wildlife Management (SWM) Programme.",
         "The team covered nine sites across ten countries; I managed all analysis and map production for the DRC Ituri site, working in ArcGIS Pro, TerrSet and QGIS."
       ],
-      "collaborators": "Completed by the Clark GIS Consulting team",
+      "collaborators": "the Clark GIS Consulting team",
       "links": [
         { "label": "Full presentation (PDF)", "href": "assets/docs/swm-baseline-presentation.pdf", "primary": true },
         { "label": "About the SWM Programme", "href": "https://www.wcs.org/our-work/sustainable-wildlife-management-programme", "primary": false }
