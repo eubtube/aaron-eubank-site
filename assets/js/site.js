@@ -5,6 +5,11 @@
 
   var root = document.documentElement;
 
+  /* Marks that this file is running, so the CSS can use the collapsing mobile
+     menu. Without it the nav falls back to a plain wrapped row, rather than a
+     menu stuck open over the page. Set first, before anything can throw. */
+  root.setAttribute("data-js", "");
+
   /* --- mobile nav ------------------------------------------------------- */
   var toggle = document.querySelector(".nav-toggle");
   var links = document.getElementById("nav-links");

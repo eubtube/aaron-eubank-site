@@ -855,8 +855,11 @@ html[data-media="minimal"] [data-when="scattered"] { display: none !important; }
 @media (max-width: 660px) {
   :root { --gut: 16px; }
   body { font-size: 15.5px; }
-  .nav-toggle { display: block; }
-  .nav-links {
+  /* The collapsing menu only exists where site.js runs to close it. Without
+     JS it would be stuck open over the content, so fall back to a wrapped
+     inline nav instead. */
+  html[data-js] .nav-toggle { display: block; }
+  html[data-js] .nav-links {
     position: absolute;
     top: var(--nav-h);
     left: 0;
@@ -872,6 +875,14 @@ html[data-media="minimal"] [data-when="scattered"] { display: none !important; }
   }
   .nav-links[hidden] { display: none; }
   .nav-links a { padding: 11px 12px; font-size: 0.9375rem; }
+
+  html:not([data-js]) .nav-inner {
+    flex-wrap: wrap;
+    height: auto;
+    gap: 6px 10px;
+    padding-block: 10px;
+  }
+  html:not([data-js]) .nav-links { flex-wrap: wrap; margin-left: -11px; }
   .shots--2 { grid-template-columns: 1fr; }
   .facts li { flex-direction: column; gap: 3px; }
   .facts .v { text-align: left; }
