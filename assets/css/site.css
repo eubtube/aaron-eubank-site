@@ -32,15 +32,15 @@
   --shadow:    0 1px 2px rgba(22, 20, 31, 0.04), 0 10px 28px rgba(22, 20, 31, 0.07);
   --shadow-lg: 0 2px 6px rgba(22, 20, 31, 0.05), 0 24px 60px rgba(22, 20, 31, 0.13);
 
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+  --sans: "IBM Plex Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
           "Helvetica Neue", Arial, sans-serif;
 
-  /* Type pairing — overridden per option by html[data-type]. Default is A. */
-  --head: "Instrument Serif", Georgia, serif;
+  /* Type pairing: Newsreader over IBM Plex Sans. */
+  --head: "Newsreader", Georgia, serif;
   --body: var(--sans);
-  --head-weight: 400;
-  --head-track: -0.015em;
-  --head-line: 1.1;
+  --head-weight: 500;
+  --head-track: -0.014em;
+  --head-line: 1.14;
   --body-size: 16px;
 
   /* Aurora intensity — overridden per level by html[data-bg]. */
@@ -66,29 +66,6 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: calc(var(--nav-h) + 24px);
   background: var(--bg);
-}
-
-/* ---------------------------------------------------------- type pairings */
-
-html[data-type="a"] {
-  --head: "Instrument Serif", Georgia, serif;
-  --body: "Inter", system-ui, sans-serif;
-  --head-weight: 400; --head-track: -0.015em; --head-line: 1.08; --body-size: 16px;
-}
-html[data-type="b"] {
-  --head: "Fraunces", Georgia, serif;
-  --body: "Inter", system-ui, sans-serif;
-  --head-weight: 600; --head-track: -0.022em; --head-line: 1.12; --body-size: 16px;
-}
-html[data-type="c"] {
-  --head: "Newsreader", Georgia, serif;
-  --body: "IBM Plex Sans", system-ui, sans-serif;
-  --head-weight: 500; --head-track: -0.014em; --head-line: 1.14; --body-size: 16px;
-}
-html[data-type="d"] {
-  --head: "Space Grotesk", system-ui, sans-serif;
-  --body: "Source Serif 4", Georgia, serif;
-  --head-weight: 600; --head-track: -0.028em; --head-line: 1.1; --body-size: 17px;
 }
 
 body {

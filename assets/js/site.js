@@ -36,13 +36,13 @@
   }
 
   /* --- preview switches ------------------------------------------------- *
-   * Three design decisions still open: photography treatment, type pairing
-   * and aurora intensity. Each maps to a data-* attribute on <html> and is
-   * remembered so it survives page navigation while Aaron compares them.
-   * All of this comes out once the choices are made.                       */
+   * Two design decisions still open: photography treatment and aurora
+   * intensity. Each maps to a data-* attribute on <html> and is remembered
+   * so it survives page navigation while Aaron compares them. All of this
+   * comes out once the choices are made. (Type is settled: Newsreader over
+   * IBM Plex Sans, set directly in :root.)                                 */
   var SETTINGS = {
     media: { key: "ae-media", values: ["minimal", "scattered"], fallback: "minimal" },
-    type:  { key: "ae-type",  values: ["a", "b", "c", "d"],     fallback: "a" },
     bg:    { key: "ae-bg",    values: ["off", "soft", "vivid"], fallback: "vivid" }
   };
 

@@ -59,24 +59,29 @@ each mapped to a `data-*` attribute on `<html>` and remembered in `localStorage`
 
 | Control | Attribute | Values |
 | --- | --- | --- |
-| Type | `data-type` | `a` Instrument Serif + Inter · `b` Fraunces + Inter · `c` Newsreader + IBM Plex Sans · `d` Space Grotesk + Source Serif 4 |
 | Bg | `data-bg` | `off` · `soft` · `vivid` |
 | Photos | `data-media` | `minimal` · `scattered` |
 
-Type pairings are defined as token blocks near the top of `site.css`
-(`html[data-type="…"]` sets `--head`, `--body`, weight, tracking and body size).
-Aurora intensity is `--aurora-op` / `--aurora-blur`. Photography is hidden in
-minimal mode via `data-when="scattered"`; project maps always show, since they're
-work product rather than decoration.
+Aurora intensity is `--aurora-op` / `--aurora-blur` / `--aurora-sat` / `--veil`.
+Photography is hidden in minimal mode via `data-when="scattered"`; project maps
+always show, since they're work product rather than decoration.
 
-**To finalise**, once the three choices are made:
+**To finalise**, once the two remaining choices are made:
 
 1. Hard-code the winning values on `<html>` in all five pages.
 2. Delete the `.labs` block from each page and the "preview switches" section of
    `site.js`.
-3. Trim the Google Fonts request down to the two families actually used — it
-   currently loads all eight, which is fine for previewing and wasteful in
-   production.
+
+## Type
+
+Settled: **Newsreader** for headings, **IBM Plex Sans** for body — set directly
+in `:root` as `--head` / `--body`, with `--head-weight`, `--head-track`,
+`--head-line` and `--body-size` alongside. The Google Fonts request loads only
+these two.
+
+Three other pairings were trialled behind a `data-type` switch (Instrument Serif
++ Inter, Fraunces + Inter, Space Grotesk + Source Serif 4). That machinery is
+gone; `git log` has it if it's ever worth revisiting.
 
 ## The aurora ground
 
